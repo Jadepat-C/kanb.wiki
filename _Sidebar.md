@@ -1,0 +1,15 @@
+**[Kanb](Home)**
+
+- [Features](Features)
+- [Installing on a server](Installing-on-a-Server)
+- [Your own docker-compose.yml](Docker-Compose)
+- [Configuration](Configuration)
+- [Backups](Backups)
+- [A standby copy](Standby-Copy)
+- [Upgrading](Upgrading)
+- [Admin commands](Admin-Commands)
+- [Monitoring](Monitoring)
+- [Security](Security)
+- [Development](Development)
+- [API reference](https://github.com/Jadepat-C/kanb/blob/master/docs/api.md)
+- [Changelog](https://github.com/Jadepat-C/kanb/blob/master/CHANGELOG.md)
