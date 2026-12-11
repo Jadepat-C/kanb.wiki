@@ -1,23 +1,36 @@
-Run these on the server from the `deploy` folder. They also work when you can't sign in:
+These commands run on the server, from the `deploy` folder. They also work when nobody can sign in.
+
+## Commands
+
+| Task | Command |
+|---|---|
+| Create a super administrator | `docker compose exec app kanban create-admin --username NAME [--display-name "Full Name"] [--locale th]` |
+| Set a user's password | `docker compose exec app kanban set-password --username NAME` |
+| Turn off a user's two-factor sign-in (for example, after a lost phone) | `docker compose exec app kanban reset-2fa --username NAME` |
+| Generate a new random `SECRET_KEY` | `docker compose exec app kanban gen-key` |
+| Import files uploaded on a standby server | `docker compose run --rm -v /path/to/folder:/import:ro app import-files /import` (see [A standby copy](Standby-Copy)) |
+
+- `create-admin` and `set-password` prompt for the password, or read it from the `KANBAN_ADMIN_PASSWORD` environment
+  variable.
+- `set-password` also signs the user out on every device.
+
+## Changing SECRET_KEY
+
+`SECRET_KEY` encrypts the secrets stored in the database. To change it, re-encrypt them with `rekey`:
+
+- Both keys are read from the environment, never from the command line.
+- The change is all or nothing: `rekey` stops at the first secret the old key cannot decrypt, without changing
+  anything.
+
+Put the new key in `.env`, then run:
 
 ```bash
-docker compose exec app kanban create-admin --username NAME [--display-name "Full Name"] [--locale th]
-docker compose exec app kanban set-password --username NAME    # also signs them out everywhere
-docker compose exec app kanban reset-2fa --username NAME       # lost phone: turns off their two-factor sign-in
-docker compose exec app kanban gen-key                          # prints a new random SECRET_KEY
-docker compose run --rm -v /path/to/folder:/import:ro app import-files /import   # a standby's uploads, see A standby copy
-```
-
-`create-admin` and `set-password` ask for the password, or read it from the `KANBAN_ADMIN_PASSWORD` variable.
-
-To change `SECRET_KEY`, re-encrypt the stored secrets with `rekey`. It reads both keys from the environment, never
-from the command line, and changes everything or nothing: it stops at the first secret the old key can't open.
-Put the new key in `.env`, then:
-
-```bash
-read -rsp 'Current key: ' OLD_SECRET_KEY && export OLD_SECRET_KEY   # typed, not echoed or kept in history
+read -rsp 'Current key: ' OLD_SECRET_KEY && export OLD_SECRET_KEY   # not echoed, not kept in the shell history
 docker compose stop app
-docker compose run --rm -e OLD_SECRET_KEY app rekey --dry-run      # only reports what it would change
+docker compose run --rm -e OLD_SECRET_KEY app rekey --dry-run      # reports what it would change
 docker compose run --rm -e OLD_SECRET_KEY app rekey
 docker compose up -d
 ```
+
+> [!IMPORTANT]
+> Back up the new key outside the server as soon as the change is complete. See [Backups](Backups).

@@ -1,7 +1,11 @@
-Prefer to write the setup yourself, or fold Kanb into a compose file you already have? These two files are all it
-takes. No need to clone the repository: put them in an empty folder and run `docker compose up -d` there.
+This page shows a complete Kanb setup in two files: `docker-compose.yml` and `.env`. Use it to write the setup
+yourself or to add Kanb to an existing compose project. The repository does not need to be cloned.
 
-**`docker-compose.yml`**
+## Files
+
+Create an empty folder and add the two files below.
+
+### docker-compose.yml
 
 ```yaml
 # Kanb: the app, PostgreSQL, and SeaweedFS (S3-compatible file storage). Only the app publishes a port; the
@@ -84,7 +88,9 @@ services:
       start_period: 30s
 ```
 
-**`.env`**, next to it, holding the secrets. Generate random ones in that folder with:
+### .env
+
+The `.env` file holds the secrets and sits next to `docker-compose.yml`. Generate random values in that folder with:
 
 ```bash
 cat > .env <<EOF
@@ -96,17 +102,24 @@ EOF
 chmod 600 .env
 ```
 
-Then:
+## Start Kanb
 
-1. Change `PUBLIC_ORIGIN`, `COOKIE_SECURE`, `TRUST_PROXY`, `TZ` and the port to match your setup.
-2. `docker compose up -d`, then open your address and create the first admin with the `SETUP_CODE` from `.env`.
-3. Back up the `data` folder and `.env` (see [Backups](Backups); the commands there work in this folder too).
+1. Adjust `PUBLIC_ORIGIN`, `COOKIE_SECURE`, `TRUST_PROXY`, `TZ` and the published port to match your environment.
+2. Run `docker compose up -d`, open your address and create the first administrator with the `SETUP_CODE` from
+   `.env`.
+3. Back up the `data` folder and `.env`. The commands in [Backups](Backups) also work in this folder.
 
-Good to know:
-- **Passwords:** use letters and digits only for `POSTGRES_PASSWORD`, since it goes into a connection URL.
-  Set it before the first start: changing it later in `.env` doesn't change the database's password.
-- **Other storage:** to use AWS S3, MinIO, Garage, Cloudflare R2 or similar instead of the bundled SeaweedFS, remove
-  the `s3` service and point `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY` and `S3_SECRET_KEY` at it. Add `S3_REGION`
-  if it isn't `us-east-1` (R2 uses `auto`). The bucket must exist already; Kanb uses path-style requests.
-- **Upgrades:** `docker compose pull && docker compose up -d`. Database changes are applied automatically when the
-  app starts.
+## Notes
+
+> [!WARNING]
+> Use letters and digits only for `POSTGRES_PASSWORD`, because it is part of a connection URL. Set it before the
+> first start: changing it in `.env` later does not change the database's password.
+
+- **External object storage:** to use AWS S3, MinIO, Garage, Cloudflare R2 or another S3-compatible service instead of
+  the bundled SeaweedFS, remove the `s3` service and point `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY` and
+  `S3_SECRET_KEY` at it. Set `S3_REGION` if it is not `us-east-1` (R2 uses `auto`). The bucket must already exist;
+  Kanb uses path-style requests.
+- **Upgrades:** run `docker compose pull && docker compose up -d`. Database changes are applied automatically at
+  startup. See [Upgrading](Upgrading).
+- **Settings:** every option in [Configuration](Configuration) applies, with the naming differences listed at the
+  end of that page.
