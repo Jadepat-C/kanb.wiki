@@ -6,7 +6,10 @@ Everything Kanb does, by topic. The [README](https://github.com/Jadepat-C/kanb#r
   colours, 1–3 star priority, start and due dates, and custom statuses (one of which can mean "done").
 - Dependencies between cards ("waits for"), with warnings when a card is scheduled before the one it waits for.
 - In-app preview for images, PDF, Word, Excel, PowerPoint, Markdown, text, audio and video. Files never leave your server.
-- Archive and restore for cards, columns and boards; permanent delete when you mean it.
+- Archive and restore for cards, columns and boards; permanent delete when you mean it. Archived cards open
+  read-only, with their history, timesheet and files, for roles with "View the archive" (every role by default).
+- Bin columns: in Board settings, pick columns where cards left without activity are archived, or deleted for good,
+  after a time you choose (1 day to a year, 30 days by default). The clock starts when a column becomes a bin.
 - Swimlanes: split the board into rows by assignee, label, priority, status or department (each person picks their
   own); drag a card to another lane to reassign, relabel or reprioritise it, or add one straight into a lane.
 - My day, on the boards page: your overdue cards, what's due today and in the coming days, and what you've started,
@@ -21,7 +24,9 @@ Everything Kanb does, by topic. The [README](https://github.com/Jadepat-C/kanb#r
   date, prioritise, watch or archive them all at once.
 
 **Views**
-- Board, calendar (month and week) and Gantt chart for every board, plus a calendar across all your boards.
+- Board, calendar (month and week) and Gantt chart for every board, plus a calendar across all your boards. Switch
+  views from the dropdown in the board's title bar; the Filters button narrows the cards by assignee ("Assigned to
+  me"), label, status, priority and due date.
 - Drag cards between days on the calendar, or move and resize bars on the Gantt chart.
 - Hover any card for a preview; Ctrl+K searches every board and card you can see.
 - Analytics for each board (for roles with "View analytics": Owner and Admin by default): open, finished and overdue
@@ -36,7 +41,8 @@ Everything Kanb does, by topic. The [README](https://github.com/Jadepat-C/kanb#r
   (assignments, @mentions, comments, due dates, and moves, status changes, edits, files or archiving of their cards).
   Boards can also post their activity to a team channel. The bell can clear notifications one by one or all at once.
 - Watch any card you can see to hear about it as if it were yours, without being assigned.
-- A "due soon" reminder per card: from 15 minutes to a week before the due date, or none (1 day by default).
+- A "due soon" reminder per card: from 15 minutes to a week before the due date, or none (1 day by default), and a
+  "starts soon" reminder before its start date, set the same way.
 - A read-only public link for a board, for people without an account. The board's managers choose whether visitors
   also see comments and may download attachments, and can replace or turn off the link at any time.
 - Board and card templates, and recurring cards (daily, weekly, monthly).
