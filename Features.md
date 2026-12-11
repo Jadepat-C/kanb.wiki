@@ -108,7 +108,8 @@ This page describes everything Kanb does, grouped by area. The
   see yourself are counted.
 - **Contact details** (Profile → Account): a phone number with country code, up to three other contact methods (for
   example LINE, WhatsApp or DingTalk, or any service you type) and, optionally, your email address. They are shown on
-  your profile card to everyone who can sign in.
+  your profile card to everyone who can sign in. A super administrator can show everyone's email address on profile
+  cards (Admin → Security), whatever each person chose.
 
 ## Accounts and sign-in
 
@@ -145,7 +146,8 @@ This page describes everything Kanb does, grouped by area. The
 - **System** (Admin → System): the running version and whether a newer release exists, database and file sizes, and
   the email status.
 - **Announcements:** a site-wide banner, for example for planned maintenance.
-- **Public links** can be disabled for the whole site (Admin → Security), which stops every existing link at once.
+- **Security settings** (Admin → Security): require two-factor sign-in for everyone, disable public links for the
+  whole site (which stops every existing link at once), and show everyone's email address on profile cards.
 
 ## Platform
 

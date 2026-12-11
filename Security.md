@@ -45,6 +45,8 @@ GitHub profile first.
   Content-Security-Policy.
 - Markdown is sanitized, and the application sends a strict Content-Security-Policy.
 - Boards you cannot access return "not found", so their existence is not revealed.
+- **Email addresses** are private: a profile card shows one only if its owner chooses to, or if a super administrator
+  shows everyone's (Admin → Security). Turning that on asks for confirmation and is recorded in the activity log.
 
 ## Stored secrets
 
