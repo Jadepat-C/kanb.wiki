@@ -54,13 +54,23 @@ This page describes everything Kanb does, grouped by area. The
 - **My day**, on the boards page: your overdue cards, what is due today and in the coming days, and what you have
   started, across every board. Cards can be ticked off from there; Profile → My day controls what it shows.
 - **Search:** Ctrl+K searches every board and card you can see. Hovering a card shows a preview.
-- **Analytics** for each board, for roles with **View analytics** (Owner and Admin by default):
-  - open, finished and overdue cards, and the on-time rate;
-  - lead and cycle time (median and 85th percentile);
-  - cards created and finished per week, and cards per column over time (cumulative flow);
+- **Analytics** for each board, for roles with **View analytics** (Owner and Admin by default), for any period from
+  the last 7 to 365 days. The built-in dashboard shows:
+  - open, finished and overdue cards, the on-time rate, and lead and cycle time (median and 85th percentile);
+  - cards created and finished per week, a burn-up, and cards per column over time (cumulative flow);
+  - what is coming due in the next weeks, and how old the open cards are in each column;
   - work per column against its WIP limit, and stale and blocked cards;
-  - each person's workload, and breakdowns by label, status and priority;
-  - for any period from the last 7 to 365 days.
+  - each person's workload and what they finished each week, and breakdowns by label, status and priority;
+  - how long each finished card took, as a dot per card (click one to open the card).
+- **Custom dashboards:** roles with **Manage analytics** (Owner and Admin by default) arrange the board's dashboard
+  that everyone sees: reorder charts by dragging or with arrows, make them half or full width, remove them, or reset
+  to the built-in layout. Anyone with View analytics can also add **My charts**, which only they see.
+- **Chart builder:** a custom chart measures the number of cards, estimated time, time logged or average lead time;
+  for open cards or cards created or finished in the period; grouped and optionally split by column, status, label,
+  assignee, owner, creator, priority, or by day, week or month of creation, finishing, due date or logging. It can be
+  drawn as bars, columns, stacked columns, a line, a donut or a table, filtered by column, status, label, assignee and
+  priority, with a live preview. A card with several labels or assignees counts once for each, and time per person
+  follows **See everyone's time**.
 
 ## Collaboration
 
