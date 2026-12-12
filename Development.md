@@ -1,3 +1,7 @@
+How to set up a development copy and run the tests. Before opening a pull request, read
+[CONTRIBUTING.md](https://github.com/Jadepat-C/kanb/blob/master/CONTRIBUTING.md): it lists what a change needs
+(tests, permissions, migrations, both languages, docs).
+
 ## Requirements
 
 - Rust 1.94 or newer

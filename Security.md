@@ -2,8 +2,10 @@ This page describes how Kanb protects accounts, sessions, files and stored data.
 
 ## Reporting a vulnerability
 
-Open a GitHub issue. If the details could put existing installations at risk, contact the maintainer through their
-GitHub profile first.
+Report it privately through [GitHub's private reporting](https://github.com/Jadepat-C/kanb/security/advisories/new)
+(the repository's *Security* tab → *Report a vulnerability*), not in a public issue. The
+[security policy](https://github.com/Jadepat-C/kanb/blob/master/SECURITY.md) lists the supported versions and what
+happens after a report.
 
 ## Authentication
 
