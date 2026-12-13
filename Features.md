@@ -54,6 +54,9 @@ This page describes everything Kanb does, grouped by area. The
 - **My day**, on the boards page: your overdue cards, what is due today and in the coming days, and what you have
   started, across every board. Cards can be ticked off from there; Profile → My day controls what it shows.
 - **Search:** Ctrl+K searches every board and card you can see. Hovering a card shows a preview.
+- **Recent cards:** before you type, Ctrl+K lists the 5 cards you opened last across all boards. On a board, clicking
+  the filter box lists the 5 you opened last on that board. The list is kept on your account (the latest 50), so it
+  is the same on every device, and it never shows archived cards or boards you've left.
 - **Analytics** for each board, for roles with **View analytics** (Owner and Admin by default), for any period from
   the last 7 to 365 days. The built-in dashboard shows:
   - open, finished and overdue cards, the on-time rate, and lead and cycle time (median and 85th percentile);
