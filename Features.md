@@ -46,7 +46,10 @@ This page describes everything Kanb does, grouped by area. The
 
 - **Board**, **Calendar** (month and week) and **Gantt** views for every board, plus a calendar across all of your
   boards. The view is chosen from the dropdown in the board's title bar.
-- **Filters:** narrow the cards by assignee ("Assigned to me"), label, status, priority and due date.
+- **Filters:** narrow the cards by assignee ("Assigned to me"), label, status, priority and due date. Under **Whose
+  cards** you can also search the board's members and pick one or more: a card matches when any of them is assigned or
+  the owner. The last 5 people you picked on a board are offered when you click the empty search box (stored in your
+  browser, per board).
 - **Swimlanes:** split the board into rows by assignee, label, priority, status or department; each person chooses
   their own. Dragging a card to another lane reassigns, relabels or reprioritises it, and cards can be added directly
   to a lane.
